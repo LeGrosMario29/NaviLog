@@ -91,10 +91,10 @@ class NMEAAvg():
         delta_t = data.last_update - self._latest.last_update
         if self._avg["duration"] != 0:
             self._avg["duration"] += delta_t
-            print("a" + str(self._avg["duration"]))
+            # print("a" + str(self._avg["duration"]))
         else:
             self._avg["duration"] = data.last_update - self._latest_get_and_reset_time
-            print("b" + str(self._avg["duration"]))
+            # print("b" + str(self._avg["duration"]))
         self._avg["tsog"] += delta_t * data.sog
         self._avg["taws"] += delta_t * data.aws
         self._avg["ttws"] += delta_t * data.tws
@@ -125,8 +125,8 @@ class NMEAAvg():
         d.tws = self._avg["ttws"] / self._avg["duration"]
         d.time_utc = _fmt_time(time.time())
         d.last_update = self._latest.last_update
-        print("NMEAAvg get and reset avg values")
-        print(d.to_dict())
+        # print("NMEAAvg get and reset avg values")
+        # print(d.to_dict())
 
         if (reset_avgs):
             self._avg["tsog"] = 0

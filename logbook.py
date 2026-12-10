@@ -64,6 +64,7 @@ class LogPoint:
         self.twd: float = None
         self.twa: float = None
         self.tws: float = None
+        self.poids: float = None
         self.event: str = "routine"    # catégorie prédéfinie
         self.note: str = ""            # texte libre
         self.auto: bool = False        # True si enregistré automatiquement
@@ -93,6 +94,7 @@ class LogPoint:
         p.twd = nmea.twd
         p.twa = nmea.twa
         p.tws = nmea.tws
+        p.poids = 0
         p.event = event
         p.note = note
         p.auto = auto
@@ -105,6 +107,7 @@ class LogPoint:
         except Exception:
             return self.timestamp[:16] if self.timestamp else "—"
 
+    # QWERTY : à quoi sert cette fonction ? Pourquoi pas SOG comme COG et AWA ?
     def summary(self) -> str:
         parts = [self.display_time()]
         if self.sog is not None:
@@ -164,6 +167,7 @@ class VoyageStats:
             self.sog_max = max(sog_vals)
 
         # SOG moyenne dernière heure
+        # QWERTY : faire une moyenne pondérée (!)
         now = datetime.now().astimezone()
         last_hour = []
         for p in points:
@@ -214,7 +218,12 @@ class Logbook:
         self.points.append(point)
         self.points.sort(key=lambda p: p.timestamp)
         self._dirty = True
-        return self.points.index(point)
+        idx = self.points.index(point)
+        if ((idx + 1) == len(self.points)):
+                print("youpi")
+        else:
+                print("   pas glop")
+        return idx
 
     def update_point(self, index: int, point: LogPoint):
         self.points[index] = point
